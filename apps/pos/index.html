@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1526">
+<title>كاشير | نقطة بيع ومخزون بسيطة</title>
+<style>
+  :root{--navy:#0b1526;--navy2:#132a47;--cyan:#22d3ee;--teal:#0ea5a5;--ink:#0f172a;--muted:#607089;--bg:#eef2f8;--card:#fff;--line:#e1e8f2;--ok:#0f9d58;--danger:#c0392b;--warn:#d9822b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding:22px 14px 40px}
+  .app{max-width:1120px;margin:0 auto}
+  .top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:20px 20px 0 0;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--teal));display:grid;place-items:center;color:#04212b;font-weight:800;font-size:20px}
+  .brand h1{font-size:19px;font-weight:800}
+  .brand span{display:block;font-size:12px;color:#9fb3c8;font-weight:400}
+  .tabs{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:5px;border-radius:12px}
+  .tab{background:transparent;border:none;color:#c9d6e6;padding:8px 15px;border-radius:9px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .tab.on{background:#fff;color:var(--navy)}
+  .body{background:var(--card);border-radius:0 0 20px 20px;box-shadow:0 18px 50px rgba(15,23,42,.10);padding:22px}
+  .split{display:grid;grid-template-columns:1fr 340px;gap:20px}
+  .search{margin-bottom:14px}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;background:#fbfcfe;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--teal);background:#fff}
+  .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:start}
+  .prod{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfcfe;cursor:pointer;transition:.15s;text-align:right}
+  .prod:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.06)}
+  .prod b{display:block;font-size:15px;margin-bottom:4px}
+  .prod .price{color:var(--teal);font-weight:800;font-size:16px}
+  .prod .stock{font-size:12px;color:var(--muted)}
+  .prod.out{opacity:.45;cursor:not-allowed}
+  .cart{border:1px solid var(--line);border-radius:16px;background:#f7fafc;display:flex;flex-direction:column;min-height:380px}
+  .cart h3{font-size:15px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .lines{flex:1;padding:10px 12px;overflow:auto;max-height:300px}
+  .line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 6px;border-bottom:1px dashed #e3e9f2;font-size:14px}
+  .line .nm{flex:1}
+  .qty{display:flex;align-items:center;gap:6px}
+  .qty button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;line-height:1}
+  .cart .foot{padding:14px 16px;border-top:1px solid var(--line);background:#fff;border-radius:0 0 16px 16px}
+  .cart .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:10px}
+  .cart .tot span:last-child{color:var(--teal)}
+  .btn{width:100%;padding:13px;border-radius:11px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;border:none;background:linear-gradient(135deg,var(--cyan),var(--teal));color:#04212b}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy2);font-weight:700;font-size:13px;padding:10px;margin-top:8px}
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:26px 8px}
+  .prow{display:grid;grid-template-columns:2fr 1fr 1fr 34px;gap:8px;margin-bottom:8px;align-items:center}
+  .del{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--danger);font-size:17px;cursor:pointer}
+  .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+  .stat div{background:#f7fafc;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:22px;color:var(--navy)}
+  .stat span{font-size:12px;color:var(--muted)}
+  .sale{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 15px;margin-bottom:8px;background:#fbfcfe;font-size:13px;flex-wrap:wrap;gap:6px}
+  .sale b{color:var(--teal);font-size:15px}
+  .hide{display:none}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:99}
+  .toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+  h2.sec{font-size:16px;margin-bottom:12px}
+  @media(max-width:860px){ .split{grid-template-columns:1fr} .prods{grid-template-columns:1fr 1fr} .stat{grid-template-columns:1fr} .body{padding:16px} body{padding:10px 8px 30px} }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><div class="mark">ك</div><div><h1>كاشير</h1><span>نقطة بيع ومخزون للمحلات الصغيرة</span></div></div>
+    <div class="tabs">
+      <button class="tab on" data-view="sell">البيع</button>
+      <button class="tab" data-view="prods">الأصناف</button>
+      <button class="tab" data-view="rep">تقارير اليوم</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- SELL -->
+    <div id="view-sell">
+      <div class="split">
+        <div>
+          <div class="search"><input id="q" placeholder="دوّر على صنف..."></div>
+          <div class="prods" id="grid"></div>
+        </div>
+        <div class="cart">
+          <h3>الفاتورة الحالية</h3>
+          <div class="lines" id="lines"><div class="empty">اضغط على أي صنف تضيفه</div></div>
+          <div class="foot">
+            <div class="tot"><span>الإجمالي</span><span id="cartTot">0</span></div>
+            <button class="btn" onclick="checkout()">إتمام البيع</button>
+            <button class="btn ghost" onclick="clearCart()">تفريغ الفاتورة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="view-prods" class="hide">
+      <h2 class="sec">الأصناف والمخزون</h2>
+      <div class="prow" style="font-size:12px;color:#607089;font-weight:700"><span>اسم الصنف</span><span>السعر</span><span>المخزون</span><span></span></div>
+      <div id="prows"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn ghost" style="max-width:200px;margin:0" onclick="addProd()">+ صنف جديد</button>
+        <button class="btn ghost" style="max-width:220px;margin:0" onclick="saveProds()">حفظ التعديلات</button>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div id="view-rep" class="hide">
+      <div class="stat">
+        <div><b id="stTotal">0</b><span>مبيعات اليوم</span></div>
+        <div><b id="stCount">0</b><span>عدد الفواتير</span></div>
+        <div><b id="stItems">0</b><span>عدد الأصناف المبيعة</span></div>
+      </div>
+      <h2 class="sec">فواتير اليوم</h2>
+      <div id="salesList"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var KEY_P='ksh_products', KEY_S='ksh_sales';
+var P=JSON.parse(localStorage.getItem(KEY_P)||'null');
+var S=JSON.parse(localStorage.getItem(KEY_S)||'[]');
+var cart={};
+
+if(!P){
+  P=[
+    {n:'مياه ٦٠٠ مل',p:5,st:60},
+    {n:'شيبسي',p:10,st:40},
+    {n:'كولا ٣٣٠',p:12,st:36},
+    {n:'قهوة تركي',p:25,st:50},
+    {n:'نسكافيه',p:20,st:30},
+    {n:'شوكولاتة',p:15,st:24},
+    {n:'عصير مانجا',p:18,st:20},
+    {n:'بسكويت',p:8,st:45},
+    {n:'ساندوتش جبنة',p:30,st:15}
+  ];
+  localStorage.setItem(KEY_P,JSON.stringify(P));
+}
+
+function n(x){ return (Number(x)||0).toLocaleString('en-US'); }
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2000)}
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.onclick=function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')}); t.classList.add('on');
+    ['sell','prods','rep'].forEach(function(v){document.getElementById('view-'+v).classList.add('hide')});
+    document.getElementById('view-'+t.dataset.view).classList.remove('hide');
+    if(t.dataset.view==='rep') renderRep();
+    if(t.dataset.view==='prods') renderProds();
+  };
+});
+
+function renderGrid(){
+  var q=(document.getElementById('q').value||'').trim();
+  var g=document.getElementById('grid');
+  var list=P.filter(function(p){ return !q || p.n.indexOf(q)>-1; });
+  if(!list.length){ g.innerHTML='<div class="empty">مفيش أصناف بالاسم ده</div>'; return; }
+  g.innerHTML=list.map(function(p,i){
+    var idx=P.indexOf(p);
+    return '<div class="prod '+(p.st<=0?'out':'')+'" onclick="'+(p.st>0?'addToCart('+idx+')':'')+'"><b>'+p.n+'</b><div class="price">'+n(p.p)+' ج.م</div><div class="stock">المخزون: '+p.st+'</div></div>';
+  }).join('');
+}
+document.getElementById('q').addEventListener('input',renderGrid);
+
+function addToCart(i){
+  if(P[i].st<=0){ toast('الصنف خلص من المخزون'); return; }
+  var have=cart[i]||0;
+  if(have>=P[i].st){ toast('الكمية المتاحة '+P[i].st+' بس'); return; }
+  cart[i]=have+1; renderCart();
+}
+function changeQty(i,d){
+  if(!cart[i]) return;
+  cart[i]+=d;
+  if(cart[i]<=0) delete cart[i];
+  if(cart[i]>P[i].st) cart[i]=P[i].st;
+  renderCart();
+}
+function clearCart(){ cart={}; renderCart(); }
+function cartTotal(){ var t=0; for(var k in cart) t+=P[k].p*cart[k]; return t; }
+function renderCart(){
+  var box=document.getElementById('lines'), keys=Object.keys(cart);
+  if(!keys.length){ box.innerHTML='<div class="empty">اضغط على أي صنف تضيفه</div>'; }
+  else{
+    box.innerHTML=keys.map(function(k){
+      return '<div class="line"><span class="nm">'+P[k].n+'</span><span class="qty"><button onclick="changeQty('+k+',-1)">−</button><b>'+cart[k]+'</b><button onclick="changeQty('+k+',1)">+</button></span><span>'+n(P[k].p*cart[k])+'</span></div>';
+    }).join('');
+  }
+  document.getElementById('cartTot').textContent=n(cartTotal());
+}
+function checkout(){
+  var keys=Object.keys(cart);
+  if(!keys.length){ toast('الفاتورة فاضية'); return; }
+  var items=keys.map(function(k){ return {n:P[k].n,q:cart[k],p:P[k].p}; });
+  var total=cartTotal();
+  S.unshift({id:Date.now(), at:new Date().toISOString(), items:items, total:total});
+  keys.forEach(function(k){ P[k].st-=cart[k]; });
+  localStorage.setItem(KEY_P,JSON.stringify(P));
+  localStorage.setItem(KEY_S,JSON.stringify(S));
+  cart={}; renderCart(); renderGrid();
+  toast('تم البيع · '+n(total)+' ج.م');
+}
+function renderProds(){
+  document.getElementById('prows').innerHTML=P.map(function(p,i){
+    return '<div class="prow"><input value="'+p.n+'" onchange="P['+i+'].n=this.value"><input type="number" value="'+p.p+'" onchange="P['+i+'].p=+this.value"><input type="number" value="'+p.st+'" onchange="P['+i+'].st=+this.value"><button class="del" onclick="delProd('+i+')">×</button></div>';
+  }).join('');
+}
+function addProd(){ P.push({n:'صنف جديد',p:0,st:0}); renderProds(); }
+function delProd(i){ P.splice(i,1); localStorage.setItem(KEY_P,JSON.stringify(P)); renderProds(); renderGrid(); }
+function saveProds(){ localStorage.setItem(KEY_P,JSON.stringify(P)); renderGrid(); toast('اتحفظ'); }
+function renderRep(){
+  var today=new Date().toISOString().slice(0,10);
+  var list=S.filter(function(s){ return s.at.slice(0,10)===today; });
+  var total=list.reduce(function(a,s){return a+s.total},0);
+  var items=list.reduce(function(a,s){return a+s.items.reduce(function(b,i){return b+i.q},0)},0);
+  document.getElementById('stTotal').textContent=n(total);
+  document.getElementById('stCount').textContent=list.length;
+  document.getElementById('stItems').textContent=items;
+  document.getElementById('salesList').innerHTML = list.length
+    ? list.map(function(s){
+        var d=new Date(s.at);
+        return '<div class="sale"><div><b>'+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})+'</b> · '+s.items.map(function(i){return i.n+' ×'+i.q}).join('، ')+'</div><b>'+n(s.total)+' ج.م</b></div>';
+      }).join('')
+    : '<div class="empty">مفيش فواتير النهاردة لسه</div>';
+}
+
+renderGrid(); renderCart();
+</script>
+</body>
+</html>

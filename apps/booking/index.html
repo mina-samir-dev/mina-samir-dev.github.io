@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1526">
+<title>مواعيد | حجز مواعيد للعيادات والصالونات</title>
+<style>
+  :root{--navy:#0b1526;--navy2:#132a47;--cyan:#22d3ee;--teal:#0ea5a5;--ink:#0f172a;--muted:#607089;--bg:#eef2f8;--card:#fff;--line:#e1e8f2;--ok:#0f9d58;--danger:#c0392b;--warn:#d9822b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding:22px 14px 40px}
+  .app{max-width:1000px;margin:0 auto}
+  .top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:20px 20px 0 0;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--teal));display:grid;place-items:center;color:#04212b;font-weight:800;font-size:20px}
+  .brand h1{font-size:19px;font-weight:800}
+  .brand span{display:block;font-size:12px;color:#9fb3c8;font-weight:400}
+  .tabs{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:5px;border-radius:12px}
+  .tab{background:transparent;border:none;color:#c9d6e6;padding:8px 15px;border-radius:9px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .tab.on{background:#fff;color:var(--navy)}
+  .body{background:var(--card);border-radius:0 0 20px 20px;box-shadow:0 18px 50px rgba(15,23,42,.10);padding:22px}
+  .days{display:flex;gap:8px;overflow:auto;padding-bottom:6px;margin-bottom:18px}
+  .day{flex:0 0 auto;border:1px solid var(--line);background:#fbfcfe;border-radius:14px;padding:10px 16px;text-align:center;cursor:pointer;min-width:88px}
+  .day b{display:block;font-size:15px}
+  .day small{font-size:11px;color:var(--muted)}
+  .day.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .day.on small{color:#9fb3c8}
+  .day .cnt{display:inline-block;margin-top:4px;font-size:11px;background:rgba(34,211,238,.18);color:#0b6b7a;border-radius:999px;padding:1px 8px}
+  .day.on .cnt{background:rgba(34,211,238,.25);color:var(--cyan)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+  .slot{border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13px;background:#fbfcfe;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .slot:hover{border-color:var(--teal)}
+  .slot.booked{background:#eaf7f4;border-color:#bde5da;cursor:pointer}
+  .slot .nm{font-weight:700}
+  .slot .who{display:block;font-size:11px;color:var(--muted)}
+  .slot.done{background:#f2f4f7;opacity:.7}
+  .card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#f7fafc}
+  .card h3{font-size:15px;margin-bottom:14px}
+  label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink);margin-bottom:11px}
+  input:focus,select:focus{outline:none;border-color:var(--teal)}
+  .btn{width:100%;padding:12px;border-radius:11px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;border:none;background:linear-gradient(135deg,var(--cyan),var(--teal));color:#04212b}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy2);font-weight:700;font-size:13px;padding:10px;margin-top:8px}
+  .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  .stat div{background:#f7fafc;border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .stat b{display:block;font-size:21px;color:var(--navy)}
+  .stat span{font-size:12px;color:var(--muted)}
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:26px 8px}
+  .hide{display:none}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:99}
+  .toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+  .appt{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px 15px;margin-bottom:8px;background:#fbfcfe;flex-wrap:wrap;font-size:13px}
+  .appt b{font-size:15px}
+  .mini{padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;color:var(--navy2)}
+  .mini.red{color:var(--danger)}
+  @media(max-width:820px){ .split{grid-template-columns:1fr} .stat{grid-template-columns:1fr} .body{padding:16px} body{padding:10px 8px 30px} }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><div class="mark">م</div><div><h1>مواعيد</h1><span>حجز مواعيد للعيادة أو الصالون</span></div></div>
+    <div class="tabs">
+      <button class="tab on" data-view="day">اليوم</button>
+      <button class="tab" data-view="all">كل المواعيد</button>
+      <button class="tab" data-view="set">الإعدادات</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <div id="view-day">
+      <div class="days" id="days"></div>
+      <div class="split">
+        <div>
+          <div class="stat">
+            <div><b id="stCount">0</b><span>مواعيد اليوم</span></div>
+            <div><b id="stFree">0</b><span>فاضي</span></div>
+            <div><b id="stDone">0</b><span>تم</span></div>
+          </div>
+          <div class="slots" id="slots"></div>
+        </div>
+        <div class="card">
+          <h3 id="formTitle">حجز موعد جديد</h3>
+          <label>الاسم</label><input id="cname" placeholder="اسم العميل">
+          <label>الموبايل</label><input id="cphone" placeholder="01xxxxxxxxx">
+          <label>الخدمة</label>
+          <select id="csvc"></select>
+          <label>الميعاد</label><input id="ctime" type="time" step="900">
+          <button class="btn" onclick="saveAppt()">حفظ الموعد</button>
+          <button class="btn ghost" onclick="resetForm()">موعد جديد</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-all" class="hide">
+      <h3 style="font-size:15px;margin-bottom:12px">المواعيد الجاية</h3>
+      <div id="allList"></div>
+    </div>
+
+    <div id="view-set" class="hide">
+      <div style="max-width:560px">
+        <label>اسم المكان</label><input id="biz" placeholder="اسم العيادة أو الصالون">
+        <label>وقت البداية</label><input id="from" type="time" value="10:00">
+        <label>وقت النهاية</label><input id="to" type="time" value="22:00">
+        <label>مدة الموعد (دقيقة)</label><input id="dur" type="number" value="30" min="15" step="15">
+        <label>الخدمات (كل خدمة في سطر)</label>
+        <textarea id="svcs" rows="5" style="width:100%;padding:11px;border:1px solid #e1e8f2;border-radius:10px;font-family:inherit;font-size:14px"></textarea>
+        <button class="btn" style="margin-top:12px" onclick="saveSet()">حفظ الإعدادات</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var SET=JSON.parse(localStorage.getItem('mwd_set')||'null')||{biz:'',from:'10:00',to:'22:00',dur:30,svcs:['كشف','استشارة','جلسة','متابعة']};
+var AP=JSON.parse(localStorage.getItem('mwd_appts')||'[]');
+var selDay=new Date().toISOString().slice(0,10);
+var editing=null;
+
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2000)}
+function pad(x){return String(x).padStart(2,'0')}
+function dstr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.onclick=function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')}); t.classList.add('on');
+    ['day','all','set'].forEach(function(v){document.getElementById('view-'+v).classList.add('hide')});
+    document.getElementById('view-'+t.dataset.view).classList.remove('hide');
+    if(t.dataset.view==='all') renderAll();
+    if(t.dataset.view==='set') fillSet();
+  };
+});
+
+function renderDays(){
+  var box=document.getElementById('days'), out='', names=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  for(var i=0;i<7;i++){
+    var d=new Date(); d.setDate(d.getDate()+i);
+    var k=dstr(d);
+    var c=AP.filter(function(a){return a.date===k}).length;
+    out+='<div class="day '+(k===selDay?'on':'')+'" onclick="pickDay(\''+k+'\')"><b>'+(i===0?'النهاردة':names[d.getDay()])+'</b><small>'+d.getDate()+'/'+(d.getMonth()+1)+'</small><br><span class="cnt">'+c+' موعد</span></div>';
+  }
+  box.innerHTML=out;
+}
+function pickDay(k){ selDay=k; renderDays(); renderDay(); }
+
+function slots(){
+  var out=[], s=SET.from.split(':'), e=SET.to.split(':');
+  var t=+s[0]*60 + +s[1], end=+e[0]*60 + +e[1];
+  while(t<end){ out.push(pad(Math.floor(t/60))+':'+pad(t%60)); t+=SET.dur; }
+  return out;
+}
+function renderDay(){
+  var list=slots(), box=document.getElementById('slots');
+  var dayAppts=AP.filter(function(a){return a.date===selDay});
+  box.innerHTML=list.map(function(h){
+    var a=dayAppts.find(function(x){return x.time===h});
+    if(a){
+      return '<div class="slot booked '+(a.done?'done':'')+'" onclick="editAppt(\''+a.id+'\')"><div><span class="nm">'+h+' · '+a.name+'</span><span class="who">'+a.svc+(a.done?' · تم':'')+'</span></div><span style="font-size:11px;color:#607089">'+(a.phone||'')+'</span></div>';
+    }
+    return '<div class="slot" onclick="pickSlot(\''+h+'\')"><span class="nm">'+h+'</span><span style="font-size:11px;color:#607089">متاح</span></div>';
+  }).join('');
+  var done=dayAppts.filter(function(a){return a.done}).length;
+  document.getElementById('stCount').textContent=dayAppts.length;
+  document.getElementById('stFree').textContent=list.length-dayAppts.length;
+  document.getElementById('stDone').textContent=done;
+}
+function pickSlot(h){
+  resetForm();
+  document.getElementById('ctime').value=h;
+  document.getElementById('cname').focus();
+}
+function resetForm(){
+  editing=null;
+  document.getElementById('formTitle').textContent='حجز موعد جديد';
+  document.getElementById('cname').value='';
+  document.getElementById('cphone').value='';
+  document.getElementById('ctime').value='';
+}
+function saveAppt(){
+  var name=document.getElementById('cname').value.trim();
+  var phone=document.getElementById('cphone').value.trim();
+  var svc=document.getElementById('csvc').value;
+  var time=document.getElementById('ctime').value;
+  if(!name){ toast('اكتب اسم العميل'); return; }
+  if(!time){ toast('اختار الميعاد'); return; }
+  var clash=AP.find(function(a){return a.date===selDay && a.time===time && a.id!==editing});
+  if(clash){ toast('الميعاد ده محجوز'); return; }
+  if(editing){
+    var a=AP.find(function(x){return x.id===editing});
+    a.name=name; a.phone=phone; a.svc=svc; a.time=time;
+    toast('الموعد اتعدل');
+  }else{
+    AP.push({id:'a'+Date.now(), date:selDay, time:time, name:name, phone:phone, svc:svc, done:false});
+    toast('الموعد اتحجز');
+  }
+  localStorage.setItem('mwd_appts',JSON.stringify(AP));
+  resetForm(); renderDays(); renderDay();
+}
+function editAppt(id){
+  var a=AP.find(function(x){return x.id===id}); if(!a) return;
+  editing=id;
+  document.getElementById('formTitle').textContent='تعديل الموعد';
+  document.getElementById('cname').value=a.name;
+  document.getElementById('cphone').value=a.phone||'';
+  document.getElementById('csvc').value=a.svc;
+  document.getElementById('ctime').value=a.time;
+  document.querySelector('.tab[data-view="day"]').click();
+  document.getElementById('formTitle').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function toggleDone(id){
+  var a=AP.find(function(x){return x.id===id}); if(!a) return;
+  a.done=!a.done; localStorage.setItem('mwd_appts',JSON.stringify(AP));
+  renderDay(); renderAll();
+}
+function delAppt(id){
+  AP=AP.filter(function(x){return x.id!==id});
+  localStorage.setItem('mwd_appts',JSON.stringify(AP));
+  renderDays(); renderDay(); renderAll(); toast('اتحذف');
+}
+function renderAll(){
+  var today=new Date().toISOString().slice(0,10);
+  var list=AP.filter(function(a){return a.date>=today}).sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)});
+  document.getElementById('allList').innerHTML=list.length? list.map(function(a){
+    return '<div class="appt"><div><b>'+a.date+' · '+a.time+'</b> — '+a.name+' <span style="color:#607089">('+a.svc+')</span>'+(a.done?' <span style="color:#0f9d58">تم</span>':'')+'</div>'
+      +'<div><button class="mini" onclick="toggleDone(\''+a.id+'\')">'+(a.done?'إرجاع':'تم')+'</button> <button class="mini red" onclick="delAppt(\''+a.id+'\')">حذف</button></div></div>';
+  }).join('') : '<div class="empty">مفيش مواعيد جاية</div>';
+}
+function fillSet(){
+  document.getElementById('biz').value=SET.biz||'';
+  document.getElementById('from').value=SET.from;
+  document.getElementById('to').value=SET.to;
+  document.getElementById('dur').value=SET.dur;
+  document.getElementById('svcs').value=SET.svcs.join('\n');
+}
+function saveSet(){
+  SET={biz:document.getElementById('biz').value.trim(), from:document.getElementById('from').value||'10:00',
+       to:document.getElementById('to').value||'22:00', dur:+document.getElementById('dur').value||30,
+       svcs:document.getElementById('svcs').value.split('\n').map(function(s){return s.trim()}).filter(Boolean)};
+  if(!SET.svcs.length) SET.svcs=['استشارة'];
+  localStorage.setItem('mwd_set',JSON.stringify(SET));
+  document.getElementById('csvc').innerHTML=SET.svcs.map(function(s){return '<option>'+s+'</option>'}).join('');
+  renderDays(); renderDay(); toast('الإعدادات اتحفظت');
+}
+
+document.getElementById('csvc').innerHTML=SET.svcs.map(function(s){return '<option>'+s+'</option>'}).join('');
+renderDays(); renderDay();
+</script>
+</body>
+</html>
