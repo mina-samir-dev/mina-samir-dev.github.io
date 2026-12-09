@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استوديو نون — نموذج موقع صفحة واحدة</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg2:#121a33;
+    --card:#16203c;
+    --accent:#f5b301;
+    --accent2:#4cc9f0;
+    --text:#eef2ff;
+    --muted:#a9b3cf;
+    --line:rgba(255,255,255,.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.8;padding-bottom:64px;
+  }
+  .wrap{width:min(1120px,92%);margin:0 auto}
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(11,16,32,.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+  .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+  .links{display:flex;gap:26px;font-size:15px}
+  .links a{color:var(--muted);text-decoration:none;transition:.2s}
+  .links a:hover{color:var(--accent)}
+  .cta{
+    background:var(--accent);color:#101728;font-weight:700;padding:10px 18px;border-radius:10px;
+    text-decoration:none;font-size:14px;
+  }
+  .hero{
+    padding:88px 0 72px;
+    background:
+      radial-gradient(900px 380px at 80% -10%,rgba(76,201,240,.18),transparent 60%),
+      radial-gradient(700px 320px at 10% 10%,rgba(245,179,1,.14),transparent 60%),
+      var(--bg);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.5px;font-size:14px;margin-bottom:14px}
+  h1{font-size:44px;line-height:1.35;margin-bottom:18px}
+  h1 span{color:var(--accent)}
+  .lead{color:var(--muted);font-size:18px;max-width:52ch}
+  .hero-actions{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+  .btn-ghost{
+    border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:10px;
+    text-decoration:none;font-size:14px;
+  }
+  .panel{
+    background:linear-gradient(160deg,var(--card),var(--bg2));
+    border:1px solid var(--line);border-radius:20px;padding:26px;
+    box-shadow:0 24px 60px rgba(0,0,0,.35);
+  }
+  .stat{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .stat:last-child{border:0}
+  .stat b{color:var(--accent)}
+  section{padding:72px 0}
+  .sec-title{font-size:30px;margin-bottom:12px}
+  .sec-sub{color:var(--muted);margin-bottom:34px}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .about-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .about-card h3{margin-bottom:10px;font-size:18px}
+  .about-card p{color:var(--muted);font-size:15px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;
+    transition:.25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(245,179,1,.45)}
+  .icon{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(245,179,1,.14);color:var(--accent);font-weight:800;margin-bottom:14px;
+  }
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .contact{background:var(--bg2);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+  .field input,.field textarea{
+    width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--text);font-family:inherit;font-size:15px;
+  }
+  .field textarea{min-height:110px;resize:vertical}
+  .send{
+    background:var(--accent);color:#101728;border:0;border-radius:10px;padding:12px 22px;
+    font-weight:700;font-family:inherit;font-size:15px;cursor:pointer;
+  }
+  .contact-info p{color:var(--muted);margin-bottom:12px}
+  .contact-info strong{color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
+  .badge{
+    position:fixed;inset-inline-start:16px;bottom:16px;z-index:50;
+    background:var(--accent);color:#101728;font-weight:800;font-size:13px;
+    padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+  @media (max-width:900px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    h1{font-size:32px}
+    .links{display:none}
+    .hero{padding:56px 0 44px}
+    .badge{font-size:12px;padding:8px 12px;inset-inline-start:10px;bottom:10px}
+    section{padding:52px 0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span> استوديو نون</div>
+    <nav class="links">
+      <a href="#hero">الرئيسية</a>
+      <a href="#about">من نحن</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a class="cta" href="#contact">اطلب الآن</a>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">تصميم وتطوير مواقع</div>
+      <h1>موقع <span>صفحة واحدة</span> يجمع شغلك كله ويوصّل العميل لك</h1>
+      <p class="lead">أربع أقسام واضحة: ترحيب، من نحن، خدمات، وتواصل — بالعربي، متجاوب مع الموبايل والكمبيوتر، ويفتح بسرعة.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#contact">ابدأ مشروعك</a>
+        <a class="btn-ghost" href="#services">شوف الخدمات</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="stat"><span>مدة التنفيذ</span><b>يوم واحد</b></div>
+      <div class="stat"><span>عدد الأقسام</span><b>4 أقسام</b></div>
+      <div class="stat"><span>التجاوب</span><b>موبايل + كمبيوتر</b></div>
+      <div class="stat"><span>التسليم</span><b>ملفات ZIP جاهزة</b></div>
+      <p class="note">نموذج توضيحي لشكل الصفحة الواحدة.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2 class="sec-title">من نحن</h2>
+    <p class="sec-sub">قسم صغير بيحكي عنك وعن شغلك في كام سطر.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>فكرة بسيطة</h3>
+        <p>العميل بيدخل الصفحة وعايز يفهم في ثواني إنت مين وبتقدم إيه. القسم ده بيعمل ده بكلام واضح ومن غير حشو.</p>
+      </div>
+      <div class="about-card">
+        <h3>شكل نضيف</h3>
+        <p>ألوان متناسقة، مسافات مريحة، وخطوط عربية واضحة — كل ده بيخلي الصفحة تبان محترمة على أي شاشة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2 class="sec-title">خدماتنا</h2>
+    <p class="sec-sub">كل خدمة في كارت منفصل، وباختصار.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">01</div>
+        <h3>تصميم الصفحة</h3>
+        <p>تقسيم الأقسام واختيار الألوان والخطوط بما يناسب نشاطك.</p>
+      </div>
+      <div class="card">
+        <div class="icon">02</div>
+        <h3>البرمجة</h3>
+        <p>HTML وCSS وJavaScript، سريعة وخفيفة وتشتغل على كل الأجهزة.</p>
+      </div>
+      <div class="card">
+        <div class="icon">03</div>
+        <h3>التسليم</h3>
+        <p>ملفات جاهزة ترفعها على أي استضافة، مع شرح بسيط لطريقة الرفع.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="sec-title">تواصل</h2>
+    <p class="sec-sub">قسم التواصل بيخلي العميل يبعتلك في ثواني.</p>
+    <div class="contact-grid">
+      <form onsubmit="event.preventDefault(); this.querySelector('.send').textContent='تم الإرسال (نموذج)';">
+        <div class="field">
+          <label for="n">الاسم</label>
+          <input id="n" type="text" placeholder="اسمك">
+        </div>
+        <div class="field">
+          <label for="e">البريد أو الواتساب</label>
+          <input id="e" type="text" placeholder="وسيلة التواصل">
+        </div>
+        <div class="field">
+          <label for="m">رسالتك</label>
+          <textarea id="m" placeholder="اكتب طلبك باختصار"></textarea>
+        </div>
+        <button class="send" type="submit">ابعت الرسالة</button>
+      </form>
+      <div class="contact-info">
+        <p><strong>المواعيد:</strong> السبت — الخميس، من 10 صباحًا لـ6 مساءً</p>
+        <p><strong>الرد:</strong> خلال ساعات قليلة في نفس اليوم</p>
+        <p><strong>الموقع:</strong> القاهرة، مصر</p>
+        <p class="note">البيانات هنا توضيحية للنموذج.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 استوديو نون — صفحة واحدة بأربع أقسام</div>
+</footer>
+
+<div class="badge">نموذج من تصميمي</div>
+</body>
+</html>
