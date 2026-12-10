@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دَرب — إدارة مشاريع الفرق الصغيرة في لوحة واحدة</title>
+<meta name="description" content="دَرب تجمع مهام الفريق ومواعيد التسليم والتقارير في لوحة واحدة واضحة، بدل ما الشغل يضيع بين الإيميل والواتساب وملفات الإكسل.">
+<meta name="theme-color" content="#0d6b5f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دَرب — إدارة مشاريع الفرق الصغيرة في لوحة واحدة">
+<meta property="og:description" content="خطّط، وزّع المهام، وتابع التقدّم من مكان واحد. جرّب دَرب مجانًا لفريقك.">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d6b5f'/%3E%3Cpath d='M10 22.5 16 9.5l6 13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="دَرب — الصفحة الرئيسية">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="bm" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0d6b5f"/><stop offset="1" stop-color="#14a08f"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#bm)"/>
+        <path d="M10 22.5 16 9.5l6 13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">دَرب</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <ul>
+        <li><a href="#features">المميزات</a></li>
+        <li><a href="#how">طريقة العمل</a></li>
+        <li><a href="#pricing">الأسعار</a></li>
+        <li><a href="#testimonials">آراء العملاء</a></li>
+        <li><a href="#faq">الأسئلة</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="#contact">تواصل معنا</a>
+      <a class="btn btn-primary" href="#pricing">ابدأ مجانًا</a>
+    </div>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="badge"><span class="dot" aria-hidden="true"></span>جديد — مساعد التخطيط الذكي</p>
+        <h1>شغل فريقك كلّه في <span class="hl">لوحة واحدة</span>، من أول فكرة لحد التسليم</h1>
+        <p class="lede">
+          بدل ما المهام تضيع بين إيميل وواتساب وملف إكسل، دَرب بتحط خطة الفريق ومواعيد التسليم
+          والتقارير في مكان واحد، وبتقولك كل صباح إيه اللي محتاج تركيزك النهارده.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#pricing">ابدأ مجانًا الآن</a>
+          <a class="btn btn-ghost btn-lg" href="#how">شوف طريقة العمل</a>
+        </div>
+        <ul class="hero-points">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            مجاني حتى 5 أفراد
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            من غير بطاقة بنكية
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            إعداد في دقيقتين
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="app-mock" role="img" aria-label="نموذج لوحة مهام فريق التسويق في دَرب: ثلاث قوائم قيد الانتظار وشغّال ومكتمل">
+          <div class="app-top">
+            <div class="app-dots"><i></i><i></i><i></i></div>
+            <span class="app-title">لوحة فريق التسويق</span>
+            <span class="app-pill">هذا الأسبوع</span>
+          </div>
+          <div class="app-body">
+            <div>
+              <div class="col-head">قيد الانتظار <span>2</span></div>
+              <div class="task">
+                <p>إعداد حملة الربع الأخير</p>
+                <div class="task-meta"><span class="chip chip-amber">تسويق</span><span class="due">12 ديسمبر</span></div>
+                <div class="bar"><i style="width:15%"></i></div>
+              </div>
+              <div class="task">
+                <p>مراجعة نصوص صفحة الأسعار</p>
+                <div class="task-meta"><span class="chip chip-indigo">محتوى</span><span class="due">14 ديسمبر</span></div>
+                <div class="bar"><i style="width:5%"></i></div>
+              </div>
+            </div>
+            <div>
+              <div class="col-head">شغّال <span>2</span></div>
+              <div class="task">
+                <p>تصميم بانرات المتجر</p>
+                <div class="task-meta"><span class="chip chip-teal">تصميم</span><span class="due">10 ديسمبر</span></div>
+                <div class="bar"><i style="width:62%"></i></div>
+              </div>
+              <div class="task">
+                <p>ربط نموذج الاشتراك بالبريد</p>
+                <div class="task-meta"><span class="chip chip-teal">تطوير</span><span class="due">11 ديسمبر</span></div>
+                <div class="bar"><i style="width:40%"></i></div>
+              </div>
+            </div>
+            <div>
+              <div class="col-head">خلص <span>3</span></div>
+              <div class="task">
+                <p>تقرير أداء نوفمبر</p>
+                <div class="task-meta"><span class="chip chip-teal">تحليل</span><span class="due">تم</span></div>
+                <div class="bar"><i style="width:100%"></i></div>
+              </div>
+              <div class="task">
+                <p>تحديث صور المتجر</p>
+                <div class="task-meta"><span class="chip chip-teal">تصميم</span><span class="due">تم</span></div>
+                <div class="bar"><i style="width:100%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card">
+          <span class="tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+          </span>
+          <span>3 مهام اتقفلت النهارده<small>قبل الموعد بيوم</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Stats ============ -->
+  <section class="stats" aria-label="أرقام عن دَرب">
+    <div class="container stats-grid">
+      <div class="stat"><strong>+12,000</strong><span>فريق بيستخدم دَرب</span></div>
+      <div class="stat"><strong>98%</strong><span>من العملاء جدّدوا الاشتراك</span></div>
+      <div class="stat"><strong>35%</strong><span>وقت أقل في متابعة الشغل</span></div>
+      <div class="stat"><strong>4.8/5</strong><span>تقييم المستخدمين</span></div>
+    </div>
+  </section>
+
+  <!-- ============ Features ============ -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">المميزات</span>
+        <h2>كل اللي محتاجه فريقك عشان يخلّص في وقته</h2>
+        <p>أدوات بسيطة ومترابطة، بدل خمس تطبيقات وملف إكسل واحد قديم.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5.5" height="16" rx="1.5"/><rect x="9.75" y="4" width="5.5" height="11" rx="1.5"/><rect x="16.5" y="4" width="4.5" height="7" rx="1.5"/></svg>
+          </div>
+          <h3>لوحات كانبان مرنة</h3>
+          <p>رتّب المهام في أعمدة، اسحب وأفلت، وخلّي كل واحد في الفريق شايف دوره في المشروع.</p>
+        </article>
+
+        <article class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          </div>
+          <h3>تقارير تقدّم تلقائية</h3>
+          <p>أرقام حقيقية عن اللي خلص واللي متأخر، من غير ما حد يقعد يجهّز تقرير آخر الشهر.</p>
+        </article>
+
+        <article class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6.5v5c0 5 3.4 8.3 8 9.5 4.6-1.2 8-4.5 8-9.5v-5L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>صلاحيات وأدوار</h3>
+          <p>كل عضو يشوف اللي يخصّه بس، والإدارة تشوف الصورة الكاملة من غير ما تلف على حد.</p>
+        </article>
+
+        <article class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg>
+          </div>
+          <h3>تكامل مع أدواتك</h3>
+          <p>اربط دَرب بـ Slack وGoogle Calendar وDrive، والتحديثات توصل لوحدها من غير نسخ ولزق.</p>
+        </article>
+
+        <article class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 6-3 7-3 7h18s-3-1-3-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>
+          </div>
+          <h3>إشعارات ذكية</h3>
+          <p>تنبيه قبل الموعد مش بعده، وبس للمهام اللي فعلًا محتاج تعرفها النهارده.</p>
+        </article>
+
+        <article class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+          </div>
+          <h3>تطبيق على الموبايل</h3>
+          <p>تابع فريقك ووافق على المهام وانت برّه المكتب، من غير ما تفتح اللابتوب.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ How it works ============ -->
+  <section class="section steps-section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">طريقة العمل</span>
+        <h2>ثلاث خطوات وتبدأ شغل</h2>
+        <p>من غير تدريب طويل ولا إعدادات معقّدة.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <h3>أنشئ مساحة فريقك</h3>
+          <p>سجّل بالإيميل، سمّي المساحة، وابعت رابط الدعوة للفريق مرة واحدة.</p>
+        </li>
+        <li class="step">
+          <h3>وزّع المهام</h3>
+          <p>حوّل خطة المشروع لمهام، وحدّد المسؤول عن كل مهمة وموعد التسليم.</p>
+        </li>
+        <li class="step">
+          <h3>تابع وخلّص</h3>
+          <p>شوف التقدّم على اللوحة، والتقارير التلقائية بتوريك اللي بيتأخر قبل ما يتأخر.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Pricing ============ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">الأسعار</span>
+        <h2>خطة تناسب حجم فريقك</h2>
+        <p>كل الخطط تشمل تحديثات مجانية ودعم بالعربي. تقدر تلغي في أي وقت.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="plan">
+          <h3>البداية</h3>
+          <p class="plan-desc">للفرق الصغيرة اللي بتبدأ تنظّم شغلها.</p>
+          <div class="price"><strong>0</strong><span>ج.م / للأبد</span></div>
+          <ul class="plan-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>حتى 5 أعضاء</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>3 مشاريع في نفس الوقت</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>لوحات ومهام غير محدودة</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>دعم بالبريد</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact">ابدأ مجانًا</a>
+        </article>
+
+        <article class="plan plan-featured">
+          <span class="plan-tag">الأكثر اختيارًا</span>
+          <h3>الاحترافي</h3>
+          <p class="plan-desc">لفريق شغّال على أكتر من مشروع في نفس الوقت.</p>
+          <div class="price"><strong>99</strong><span>ج.م / شهريًا حتى 15 عضو</span></div>
+          <ul class="plan-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>كل مميزات خطة البداية</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>مشاريع غير محدودة</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>تقارير متقدمة وتصدير Excel</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>تكامل مع Slack وGoogle</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>دعم ذو أولوية</li>
+          </ul>
+          <a class="btn btn-light" href="#contact">جرّبه 14 يوم مجانًا</a>
+        </article>
+
+        <article class="plan">
+          <h3>الأعمال</h3>
+          <p class="plan-desc">للشركات اللي محتاجة تحكّم وصلاحيات أوسع.</p>
+          <div class="price"><strong>249</strong><span>ج.م / شهريًا</span></div>
+          <ul class="plan-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>أعضاء غير محدودين</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>تسجيل دخول موحّد (SSO)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>مدير حساب مخصص</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>تدريب للفريق أونلاين</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>اتفاقية مستوى خدمة (SLA)</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact">كلّم فريق المبيعات</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Testimonials ============ -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">آراء العملاء</span>
+        <h2>ناس زي فريقك جرّبوا دَرب</h2>
+        <p>تقييمات من عملاء بيستخدموا المنصة كل يوم في شغلهم.</p>
+      </div>
+
+      <div class="quotes">
+        <figure class="quote">
+          <div class="stars" aria-label="تقييم 5 من 5">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+          </div>
+          <blockquote>«قبل دَرب كنت بجمّع حالة كل مشروع من خمس محادثات مختلفة. دلوقتي بفتح اللوحة وأنا عارفة كل حاجة في دقيقة.»</blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">س</span>
+            <span class="who"><strong>سارة عبد الرحمن</strong><span>مديرة تسويق — وكالة نُقطة</span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="quote">
+          <div class="stars" aria-label="تقييم 5 من 5">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+          </div>
+          <blockquote>«أول أسبوع حسّينا بالفرق. المواعيد بقت محترمة، والاجتماع الأسبوعي بقى نص ساعة بدل ساعتين.»</blockquote>
+          <figcaption>
+            <span class="avatar alt" aria-hidden="true">أ</span>
+            <span class="who"><strong>أحمد الشريف</strong><span>مؤسس — مَدار للبرمجيات</span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="quote">
+          <div class="stars" aria-label="تقييم 5 من 5">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>
+          </div>
+          <blockquote>«التقارير بتوفّر عليّا يوم كامل كل شهر، وبتوريني المشروع اللي بيتأخر قبل ما يتأخر فعلًا.»</blockquote>
+          <figcaption>
+            <span class="avatar warm" aria-hidden="true">م</span>
+            <span class="who"><strong>منى خالد</strong><span>قائدة فريق منتج — تطبيق سَند</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">الأسئلة الشائعة</span>
+        <h2>أسئلة بتتكرر من العملاء</h2>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>هل فيه نسخة مجانية فعلًا؟</summary>
+          <p>آه، خطة البداية مجانية للأبد لحد 5 أعضاء، ومن غير بطاقة بنكية. تقدر تنتقل لأي خطة مدفوعة وقت ما تحتاج.</p>
+        </details>
+        <details>
+          <summary>أقدر أصدّر بياناتي لو قررت أمشي؟</summary>
+          <p>تقدر تصدّر المهام والمشاريع والتقارير بصيغة CSV أو Excel في أي وقت، من غير ما تحتاج تكلم حد.</p>
+        </details>
+        <details>
+          <summary>إيه الفرق بين الاحترافي والأعمال؟</summary>
+          <p>الأعمال بتضيف عدد أعضاء غير محدود، تسجيل دخول موحّد (SSO)، مدير حساب مخصص، تدريب للفريق، واتفاقية مستوى خدمة.</p>
+        </details>
+        <details>
+          <summary>الدعم بالعربي؟</summary>
+          <p>آه، فريق الدعم بيرد بالعربي من السبت للخميس، والرد عادةً خلال ساعتين في وقت العمل.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <h2>عايز تعرف دَرب تنفع لفريقك؟</h2>
+          <p>ابعتلنا تفاصيل فريقك وهنرد عليك في يوم عمل واحد بخطة مناسبة ليك.</p>
+          <ul class="contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+              hello@darb.app
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              السبت – الخميس، 9 ص – 6 م
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              القاهرة، مصر
+            </li>
+          </ul>
+        </div>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">الاسم</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="اسمك الكريم" required>
+            </div>
+            <div class="field">
+              <label for="email">البريد الإلكتروني</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="topic">الموضوع</label>
+            <select id="topic" name="topic">
+              <option>استفسار عن الأسعار</option>
+              <option>عرض تجريبي للفريق</option>
+              <option>مشكلة تقنية</option>
+              <option>شراكة أو تعاون</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">رسالتك</label>
+            <textarea id="message" name="message" placeholder="قولّنا عن فريقك وعدد الأعضاء وإيه اللي محتاجه" required></textarea>
+            <span class="field-error" id="form-error" role="alert"></span>
+          </div>
+
+          <button class="btn btn-primary btn-lg" type="submit">ابعت الرسالة</button>
+          <p class="form-note">بإرسال الرسالة انت موافق على سياسة الخصوصية. النموذج ده تجريبي مش متوصل بخادم.</p>
+          <div class="form-success" id="form-success" role="status">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            تم استلام رسالتك. هنرد عليك في يوم عمل واحد.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="دَرب — الصفحة الرئيسية">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#0d6b5f"/>
+            <path d="M10 22.5 16 9.5l6 13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-name">دَرب</span>
+        </a>
+        <p>منصة عربية لإدارة مشاريع الفرق الصغيرة: مهام، مواعيد، وتقارير في لوحة واحدة.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>المنتج</h4>
+        <ul>
+          <li><a href="#features">المميزات</a></li>
+          <li><a href="#pricing">الأسعار</a></li>
+          <li><a href="#how">طريقة العمل</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>الشركة</h4>
+        <ul>
+          <li><a href="#testimonials">آراء العملاء</a></li>
+          <li><a href="#contact">تواصل معنا</a></li>
+          <li><a href="#top">الوظائف</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>قانوني</h4>
+        <ul>
+          <li><a href="#contact">سياسة الخصوصية</a></li>
+          <li><a href="#contact">شروط الاستخدام</a></li>
+          <li><a href="#contact">سياسة الاسترجاع</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> دَرب. كل الحقوق محفوظة.</span>
+      <span class="demo-note">صفحة تجريبية لعرض نموذج التسليم — الأسماء والأرقام وهمية.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var body = document.body;
+  var toggle = document.querySelector('.menu-toggle');
+  var header = document.querySelector('.site-header');
+  var nav = document.getElementById('nav');
+
+  // Mobile menu
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var open = body.classList.toggle('nav-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+    });
+  }
+  if (nav) {
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A' && body.classList.contains('nav-open')) {
+        body.classList.remove('nav-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Header shadow on scroll
+  var onScroll = function () {
+    header.classList.toggle('is-stuck', window.scrollY > 8);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Footer year
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Contact form (demo only, no backend)
+  var form = document.getElementById('contact-form');
+  var success = document.getElementById('form-success');
+  var errorBox = document.getElementById('form-error');
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.name.value.trim();
+      var email = form.email.value.trim();
+      var message = form.message.value.trim();
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+      errorBox.textContent = '';
+      if (name.length < 2) {
+        errorBox.textContent = 'اكتب اسمك من فضلك.';
+        form.name.focus();
+        return;
+      }
+      if (!emailOk) {
+        errorBox.textContent = 'اكتب بريد إلكتروني صحيح.';
+        form.email.focus();
+        return;
+      }
+      if (message.length < 10) {
+        errorBox.textContent = 'اكتب رسالة من 10 حروف على الأقل.';
+        form.message.focus();
+        return;
+      }
+      success.classList.add('is-visible');
+      form.reset();
+    });
+  }
+})();
+</script>
+</body>
+</html>
