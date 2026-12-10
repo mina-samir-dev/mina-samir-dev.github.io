@@ -35,7 +35,9 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+section[id] { scroll-margin-top: 84px; }
 
 body {
   margin: 0;
@@ -265,9 +267,12 @@ button { font: inherit; color: inherit; }
 }
 .hero-points svg { width: 18px; height: 18px; color: var(--brand-2); flex: none; }
 
+.hero-visual { position: relative; }
+
 /* ---------- 6. App mock ---------- */
 .app-mock {
   position: relative;
+  width: 100%;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -621,7 +626,14 @@ button { font: inherit; color: inherit; }
   transition: border-color .15s ease, background-color .15s ease;
 }
 .field textarea { min-height: 104px; resize: vertical; }
-.field select { appearance: none; background-image: none; }
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393a3ba' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left .9rem center;
+  background-size: 16px;
+  padding-inline-start: 2.4rem;
+}
 .field input::placeholder,
 .field textarea::placeholder { color: #8fa0b8; }
 .field input:focus,
@@ -717,6 +729,11 @@ button { font: inherit; color: inherit; }
   body.nav-open .menu-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
   body.nav-open .menu-toggle span:nth-child(2) { opacity: 0; }
   body.nav-open .menu-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+}
+
+@media (max-width: 520px) {
+  .app-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-body > div:nth-child(3) { display: none; }
 }
 
 @media (max-width: 480px) {
